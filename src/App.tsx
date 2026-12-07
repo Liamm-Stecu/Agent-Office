@@ -5,12 +5,12 @@ import { WelcomeOnboarding } from './WelcomeOnboarding'
 import { ThreeColumnLayout } from './components/layout/ThreeColumnLayout'
 import { LeftSidebar } from './components/layout/LeftSidebar'
 import { RightSidebar } from './components/layout/RightSidebar'
+import { MapScene } from './components/map/MapScene'
 import { RoomOverlay } from './components/map/RoomOverlay'
 import { AgentSprite } from './components/map/AgentSprite'
 import { ToastContainer } from './components/shared/ToastContainer'
 import { CommandPalette } from './components/shared/CommandPalette'
 
-const OFFICE_MAP = '/assets/pixelart/office-map.png'
 const MAP_NATIVE_W = 640
 const MAP_NATIVE_H = 800
 
@@ -39,7 +39,7 @@ export function App() {
   const presenceColors: Record<PresenceState, string> = officeSettings.theme?.presenceColors ?? defaultPresenceColors
   const isMobile = useIsMobile()
 
-  const [mapScale, setMapScale] = useState(2)
+  const [mapScale, setMapScale] = useState(1)
   const [showAgentForm, setShowAgentForm] = useState<'create' | null>(null)
   const [hoveredAgent, setHoveredAgent] = useState<string | null>(null)
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null)
@@ -194,7 +194,7 @@ export function App() {
       </div>
       <div className="map-scroll" ref={mapScrollRef}>
         <div className="map-container" style={{ width: mapW, height: mapH }}>
-          <img src={OFFICE_MAP} alt="Agent Office pixel-art map" className="map-bg" draggable={false} />
+          <MapScene rooms={rooms} />
           {rooms.map(room => (
             <RoomOverlay
               key={room.id}

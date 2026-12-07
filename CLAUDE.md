@@ -119,6 +119,29 @@ Shared route handlers in `src/server/api-routes.ts`, used by both dev and prod:
 - String limits: name (100), role (200), title (200), brief (2000), focus (500), systemPrompt (5000), message (2000)
 - Body limit: 1MB
 
+### Agent Git Workflow (worktree + test gate)
+
+In `runtimeMode: 'full'`, each agent gets an isolated git worktree and branch the first time it runs a task:
+
+- Worktree: `.agent-office/worktrees/<agentId>` (gitignored)
+- Branch: `agent/<agentId>` (created from `HEAD` if missing, reused afterwards)
+- `node_modules` is linked from the host project so test tools resolve
+- When the agent finishes, the runtime runs the test gate. If it fails, the assignment is marked `blocked` and nothing is committed.
+- If the gate passes and files changed, the runtime commits on the agent branch and appends a summary (branch, test gate, commit SHA) to the result.
+
+A per-agent `runtimeWorkingDir` disables the worktree and uses that directory instead. `runtimeMode: 'readonly'` never edits files.
+
+| Env var | Default | Meaning |
+|---------|---------|---------|
+| `OFFICE_WORKTREES` | `1` | Set `0` to disable worktrees |
+| `OFFICE_WORKTREES_DIR` | `.agent-office/worktrees` | Override worktree root |
+| `OFFICE_TEST_GATE` | `npm run typecheck` | Command run before committing (`off` disables) |
+| `OFFICE_TEST_GATE_TIMEOUT_MS` | `300000` | Test gate timeout |
+| `OFFICE_AUTO_COMMIT` | `1` | Commit changes after a passing gate |
+| `OFFICE_AUTO_PUSH` | `0` | Push the agent branch to `origin` |
+| `OFFICE_AUTO_PR` | `0` | Open a GitHub PR (needs `GITHUB_TOKEN`) |
+| `OFFICE_PR_BASE` | `main` | Base branch for PRs |
+
 ### TypeScript Configuration
 
 - `tsconfig.json` - Frontend (React/Vite), excludes src/db, src/server, src/bot

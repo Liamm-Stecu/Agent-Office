@@ -115,20 +115,22 @@ function officeApiPlugin(): Plugin {
                   timeoutSec: agent.runtimeTimeoutSec ?? 300,
                   workingDir: agent.runtimeWorkingDir ?? undefined,
                   allowedTools: agent.runtimeAllowedTools ?? undefined,
-                  mode: agent.runtimeMode ?? 'full',
+                  mode: agent.runtimeMode ?? 'readonly',
+                  provider: agent.runtimeProvider ?? 'claude-code',
+                  model: agent.runtimeModel ?? undefined,
                 })
               }
             } catch { /* empty state */ }
 
-            // Start task queue
-            startTaskQueue(5000, () => {
+            // Start task queue (reads queued assignments from SQLite via apiCtx)
+            startTaskQueue(5000, async () => {
               try {
-                const snap = JSON.parse(fs.readFileSync(STATE_FILE, 'utf-8'))
-                return (snap.assignments || []).filter((a: Record<string, string>) =>
-                  a.status === 'queued' && ['agent_runtime', 'both'].includes(a.routingTarget)
+                const assignments = await apiCtx.listAssignments({ status: 'queued' })
+                return (assignments || []).filter((a) =>
+                  ['agent_runtime', 'both'].includes(String(a.routingTarget))
                 )
               } catch { return [] }
-            }, (assignment: { targetAgentId: string }) => {
+            }, async (assignment) => {
               dispatchTask(assignment.targetAgentId, assignment, createDevStateCallbacks(apiCtx))
             })
 

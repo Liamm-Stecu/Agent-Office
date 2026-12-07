@@ -139,6 +139,7 @@ export function AgentForm({ agent, onClose }: { agent?: OfficeAgent; onClose: ()
         <label htmlFor="agent-provider" className="settings-label">Provider</label>
         <select id="agent-provider" name="runtimeProvider" className="assign-select" defaultValue={agent?.runtimeProvider ?? 'claude-code'}>
           <option value="claude-code">Claude Code (CLI)</option>
+          <option value="opencode">OpenCode (CLI)</option>
           <option value="openai">OpenAI</option>
           <option value="ollama">Ollama (local)</option>
         </select>
@@ -182,14 +183,17 @@ export function AgentForm({ agent, onClose }: { agent?: OfficeAgent; onClose: ()
           </div>
         </div>
         <label htmlFor="agent-workdir" className="settings-label">Working directory</label>
-        <input id="agent-workdir" name="runtimeWorkingDir" placeholder="Defaults to project root" defaultValue={agent?.runtimeWorkingDir ?? ''} className="assign-input" />
+        <input id="agent-workdir" name="runtimeWorkingDir" placeholder="Defaults to an isolated agent worktree in full mode" defaultValue={agent?.runtimeWorkingDir ?? ''} className="assign-input" />
         <label htmlFor="agent-tools" className="settings-label">Allowed tools (comma-separated)</label>
         <textarea id="agent-tools" name="runtimeAllowedTools" placeholder="Read,Grep,Glob" rows={2} defaultValue={(() => { try { const t = agent?.runtimeAllowedTools; return t ? JSON.parse(t).join(', ') : '' } catch { return '' } })()} className="assign-input" />
         <label htmlFor="agent-mode" className="settings-label">Runtime mode</label>
         <select id="agent-mode" name="runtimeMode" className="assign-select" defaultValue={agent?.runtimeMode ?? 'full'}>
-          <option value="full">Full (skip permissions)</option>
-          <option value="readonly">Readonly (no special permissions)</option>
+          <option value="full">Full (isolated worktree + edits)</option>
+          <option value="readonly">Readonly (plan only, no file edits)</option>
         </select>
+        <p className="form-hint">
+          Full mode gives this agent its own git worktree and branch. Changes are committed only after the test gate passes.
+        </p>
       </div>
 
       <button type="submit" className="assign-submit">{isEdit ? 'Save changes' : 'Create agent'}</button>

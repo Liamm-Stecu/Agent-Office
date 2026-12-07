@@ -93,6 +93,39 @@ export interface ApiContext {
 
 // ── Helpers ──────────────────────────────────────────
 
+const RUNTIME_FIELDS = [
+  'systemPrompt', 'runtimeMaxTurns', 'runtimeTimeoutSec', 'runtimeWorkingDir',
+  'runtimeAllowedTools', 'runtimeMode', 'runtimeProvider', 'runtimeModel',
+] as const
+
+function hasRuntimeChange(patch: object): boolean {
+  return RUNTIME_FIELDS.some(field => field in patch)
+}
+
+/** Refresh the in-memory runtime config after a provider/model change. */
+async function syncRuntime(ctx: ApiContext, agentId: string): Promise<void> {
+  if (!ctx.registerAgentRuntime) return
+  try {
+    const agent = await ctx.getAgent(agentId)
+    if (!agent) return
+    ctx.registerAgentRuntime(
+      String(agent.id),
+      String(agent.name || agent.id),
+      String(agent.role || ''),
+      String(agent.systemPrompt || ''),
+      {
+        maxTurns: agent.runtimeMaxTurns ?? 3,
+        timeoutSec: agent.runtimeTimeoutSec ?? 300,
+        workingDir: agent.runtimeWorkingDir ?? undefined,
+        allowedTools: agent.runtimeAllowedTools ?? undefined,
+        mode: agent.runtimeMode ?? 'full',
+        provider: agent.runtimeProvider ?? 'claude-code',
+        model: agent.runtimeModel ?? undefined,
+      },
+    )
+  } catch { /* best effort */ }
+}
+
 function ok(status: number, body: Record<string, unknown>): ApiResponse {
   return { status, body }
 }
@@ -124,6 +157,7 @@ export async function patchAgent(ctx: ApiContext, agentId: string, raw: unknown)
   }
   const found = await ctx.patchAgent(agentId, patch)
   if (!found) return err(404, 'Not found')
+  if (hasRuntimeChange(patch)) await syncRuntime(ctx, agentId)
   return ok(200, { ok: true })
 }
 
@@ -138,6 +172,7 @@ export async function putAgent(ctx: ApiContext, agentId: string, input: unknown)
   }
   const found = await ctx.updateAgent(agentId, o)
   if (!found) return err(404, 'Agent not found')
+  if (hasRuntimeChange(o)) await syncRuntime(ctx, agentId)
   return ok(200, { ok: true })
 }
 
@@ -162,6 +197,8 @@ export async function createAgent(ctx: ApiContext, input: unknown): Promise<ApiR
         workingDir: o.runtimeWorkingDir ?? undefined,
         allowedTools: o.runtimeAllowedTools ?? undefined,
         mode: o.runtimeMode ?? 'full',
+        provider: o.runtimeProvider ?? 'claude-code',
+        model: o.runtimeModel ?? undefined,
       })
     }
     emit({ type: 'agent.created', agentId: String(o.id), name: String(o.name) })

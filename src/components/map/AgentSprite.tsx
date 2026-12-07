@@ -115,7 +115,7 @@ export function AgentSprite({ agent, presenceColors, onClick, selected, hovered,
             style={{
               width: animData.frameWidth * spriteSet.scale,
               height: animData.frameHeight * spriteSet.scale,
-              transform: 'translate(-50%, -100%)'
+              transform: 'translateX(-50%)'
             }}
             draggable={false}
             onError={() => setSpriteFailed(true)}

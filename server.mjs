@@ -329,7 +329,9 @@ server.listen(PORT, '0.0.0.0', async () => {
         timeoutSec: agent.runtimeTimeoutSec ?? 300,
         workingDir: agent.runtimeWorkingDir ?? undefined,
         allowedTools: agent.runtimeAllowedTools ?? undefined,
-        mode: agent.runtimeMode ?? 'full',
+        mode: agent.runtimeMode ?? 'readonly',
+        provider: agent.runtimeProvider ?? 'claude-code',
+        model: agent.runtimeModel ?? undefined,
       })
     }
     // Re-queue stuck active assignments
@@ -347,12 +349,11 @@ server.listen(PORT, '0.0.0.0', async () => {
   }
 
   // Start task queue processor
-  startTaskQueue(5000, () => {
+  startTaskQueue(5000, async () => {
     try {
-      // Synchronous read for queue check (JSON context uses fs.readFileSync internally)
-      const snap = JSON.parse(fs.readFileSync(STATE_FILE, 'utf-8'))
-      return (snap.assignments || []).filter(a =>
-        a.status === 'queued' && ['agent_runtime', 'both'].includes(a.routingTarget)
+      const assignments = await apiCtx.listAssignments({ status: 'queued' })
+      return (assignments || []).filter((a) =>
+        ['agent_runtime', 'both'].includes(String(a.routingTarget))
       )
     } catch { return [] }
   }, (assignment) => {

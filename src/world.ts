@@ -106,6 +106,19 @@ export function getSpriteAnimData(spriteUrl: string): SpriteAnimData {
 }
 
 export const characterSprites: Record<string, CharacterSpriteSet> = {
+  'project-manager': {
+    id: 'project-manager',
+    label: 'Project Manager',
+    idle: `${BASE}/Julia-Idle.png`,
+    active: `${BASE}/Julia.png`,
+    meeting: `${BASE}/Julia.png`,
+    paused: `${BASE}/Julia_Drinking_Coffee.png`,
+    blocked: `${BASE}/Julia-Idle.png`,
+    portrait: `${BASE}/Julia-Idle.png`,
+    kind: 'lead',
+    scale: 2,
+    labelOffsetY: 42
+  },
   polly: {
     id: 'polly',
     label: 'Polly',
@@ -125,7 +138,7 @@ export const characterSprites: Record<string, CharacterSpriteSet> = {
     blocked: `${PIXELLAB}/forge-north.png`,
     portrait: `${PIXELLAB}/forge-south.png`,
     kind: 'custom',
-    scale: 1.8,
+    scale: 1.5,
     labelOffsetY: 50
   },
   northstar: {
@@ -138,7 +151,7 @@ export const characterSprites: Record<string, CharacterSpriteSet> = {
     blocked: `${PIXELLAB}/northstar-north.png`,
     portrait: `${PIXELLAB}/northstar-south.png`,
     kind: 'custom',
-    scale: 1.8,
+    scale: 1.5,
     labelOffsetY: 50
   },
   morrow: {
@@ -151,7 +164,7 @@ export const characterSprites: Record<string, CharacterSpriteSet> = {
     blocked: `${PIXELLAB}/morrow-north.png`,
     portrait: `${PIXELLAB}/morrow-south.png`,
     kind: 'custom',
-    scale: 1.8,
+    scale: 1.5,
     labelOffsetY: 50
   },
   ledger: {
@@ -191,7 +204,7 @@ export const characterSprites: Record<string, CharacterSpriteSet> = {
     blocked: `${PIXELLAB}/prism-north.png`,
     portrait: `${PIXELLAB}/prism-south.png`,
     kind: 'custom',
-    scale: 1.8,
+    scale: 1.5,
     labelOffsetY: 50
   },
   keystone: {
@@ -213,7 +226,7 @@ export const characterSprites: Record<string, CharacterSpriteSet> = {
     blocked: `${PIXELLAB}/lumen-north.png`,
     portrait: `${PIXELLAB}/lumen-south.png`,
     kind: 'custom',
-    scale: 1.8,
+    scale: 1.5,
     labelOffsetY: 50
   },
   quarry: {
@@ -226,7 +239,7 @@ export const characterSprites: Record<string, CharacterSpriteSet> = {
     blocked: `${PIXELLAB}/quarry-north.png`,
     portrait: `${PIXELLAB}/quarry-south.png`,
     kind: 'custom',
-    scale: 1.8,
+    scale: 1.5,
     labelOffsetY: 50
   }
 }
@@ -250,10 +263,10 @@ export function getCharacterSprite(character: CharacterSpriteSet, presence: Pres
 }
 
 export const worldEntities: Record<string, AgentWorldEntity> = {
-  forge: { agentId: 'forge', characterId: 'forge', anchor: { xPct: 35, yPct: 45 }, facing: 'down' },
-  northstar: { agentId: 'northstar', characterId: 'northstar', anchor: { xPct: 50, yPct: 50 }, facing: 'down' },
-  prism: { agentId: 'prism', characterId: 'prism', anchor: { xPct: 35, yPct: 50 }, facing: 'down' },
-  lumen: { agentId: 'lumen', characterId: 'lumen', anchor: { xPct: 65, yPct: 50 }, facing: 'down' },
-  quarry: { agentId: 'quarry', characterId: 'quarry', anchor: { xPct: 35, yPct: 45 }, facing: 'down' },
-  morrow: { agentId: 'morrow', characterId: 'morrow', anchor: { xPct: 65, yPct: 55 }, facing: 'down' }
+  forge: { agentId: 'forge', characterId: 'forge', anchor: { xPct: 28, yPct: 38 }, facing: 'down' },
+  northstar: { agentId: 'northstar', characterId: 'northstar', anchor: { xPct: 58, yPct: 58 }, facing: 'down' },
+  prism: { agentId: 'prism', characterId: 'prism', anchor: { xPct: 22, yPct: 70 }, facing: 'down' },
+  lumen: { agentId: 'lumen', characterId: 'lumen', anchor: { xPct: 85, yPct: 46 }, facing: 'down' },
+  quarry: { agentId: 'quarry', characterId: 'quarry', anchor: { xPct: 70, yPct: 46 }, facing: 'down' },
+  morrow: { agentId: 'morrow', characterId: 'morrow', anchor: { xPct: 58, yPct: 58 }, facing: 'down' }
 }

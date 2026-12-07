@@ -1,4 +1,5 @@
 import type { Room } from '../../data'
+import { roomAccent } from './room-theme'
 
 export function RoomOverlay({ room, highlight, agentCount, onClick }: {
   room: Room
@@ -13,7 +14,8 @@ export function RoomOverlay({ room, highlight, agentCount, onClick }: {
         left: `${room.zone.x}%`,
         top: `${room.zone.y}%`,
         width: `${room.zone.w}%`,
-        height: `${room.zone.h}%`
+        height: `${room.zone.h}%`,
+        ['--room-accent' as string]: roomAccent(room.id)
       }}
       role="button"
       tabIndex={0}
@@ -21,8 +23,8 @@ export function RoomOverlay({ room, highlight, agentCount, onClick }: {
       onClick={onClick}
       onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick() } }}
     >
-      <span className="room-label">{room.name}</span>
       {agentCount > 0 && <span className="room-count">{agentCount}</span>}
+      <span className="room-corners" aria-hidden="true" />
     </div>
   )
 }

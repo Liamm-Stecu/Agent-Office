@@ -18,7 +18,7 @@ export const officeAgents = pgTable('office_agents', {
   runtimeWorkingDir: text('runtime_working_dir'),
   runtimeAllowedTools: text('runtime_allowed_tools'), // JSON array stored as text
   runtimeMode: text('runtime_mode').default('full'), // 'readonly' | 'full'
-  runtimeProvider: text('runtime_provider').default('claude-code'), // 'claude-code' | 'openai' | 'ollama'
+  runtimeProvider: text('runtime_provider').default('claude-code'), // 'claude-code' | 'opencode' | 'openai' | 'ollama'
   runtimeModel: text('runtime_model'), // model name for non-claude providers
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
