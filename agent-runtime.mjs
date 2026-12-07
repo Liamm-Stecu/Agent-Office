@@ -88,6 +88,23 @@ function linkNodeModules(worktreePath) {
   }
 }
 
+/** Remove a directory without ever following symlinks/junctions out of it. */
+function removeDirSafe(dir) {
+  if (!fs.existsSync(dir)) return
+  try {
+    for (const entry of fs.readdirSync(dir)) {
+      const full = path.join(dir, entry)
+      let stat
+      try { stat = fs.lstatSync(full) } catch { continue }
+      if (stat.isSymbolicLink()) {
+        // On Windows a junction is removed with rmdir, not unlink.
+        try { fs.unlinkSync(full) } catch { try { fs.rmdirSync(full) } catch { /* ignore */ } }
+      }
+    }
+  } catch { /* best-effort */ }
+  fs.rmSync(dir, { recursive: true, force: true })
+}
+
 /**
  * Ensure the agent has its own git worktree + branch, creating it lazily.
  * @param {string} agentId
@@ -113,7 +130,7 @@ export function ensureAgentWorktree(agentId) {
   }
 
   if (fs.existsSync(worktreePath)) {
-    fs.rmSync(worktreePath, { recursive: true, force: true })
+    removeDirSafe(worktreePath)
   }
   try { runGit(['worktree', 'prune'], projectRoot) } catch { /* best-effort */ }
 
