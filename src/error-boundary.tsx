@@ -18,19 +18,19 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.error) {
       return (
         <div style={{
-          padding: 32, fontFamily: "'Press Start 2P', monospace", color: '#ff8b8b',
-          background: '#0b0d12', minHeight: '100vh', display: 'flex', flexDirection: 'column',
+          padding: 32, fontFamily: "'Inter', system-ui, sans-serif", color: '#b42318',
+          background: '#f4f5f8', minHeight: '100vh', display: 'flex', flexDirection: 'column',
           alignItems: 'center', justifyContent: 'center', gap: 16, textAlign: 'center'
         }}>
-          <h1 style={{ fontSize: 14, letterSpacing: '0.1em' }}>Something broke</h1>
-          <p style={{ fontSize: 10, color: '#99a3b9', maxWidth: 500, lineHeight: 1.6 }}>
+          <h1 style={{ fontSize: 20, letterSpacing: '-0.01em' }}>Something broke</h1>
+          <p style={{ fontSize: 13, color: '#667085', maxWidth: 480, lineHeight: 1.6 }}>
             {this.state.error.message}
           </p>
           <button
             onClick={() => { this.setState({ error: null }) }}
             style={{
-              fontFamily: 'inherit', fontSize: 10, padding: '8px 16px',
-              background: '#1a2030', border: '2px solid #3a4a68', color: '#95d8ff', cursor: 'pointer'
+              fontFamily: 'inherit', fontSize: 13, fontWeight: 600, padding: '9px 18px',
+              borderRadius: 9, background: '#ffffff', border: '1px solid #d3dae5', color: '#141a24', cursor: 'pointer'
             }}
           >
             Try again

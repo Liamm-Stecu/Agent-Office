@@ -262,7 +262,7 @@ function RoomCreateForm({ onCreate }: {
   }
 
   return (
-    <form className="settings-section-body" style={{ marginBottom: 8, padding: 8, background: '#181d2a', border: '1px solid rgba(255,255,255,0.05)' }} onSubmit={handleSubmit}>
+    <form className="settings-section-body" style={{ marginBottom: 8, padding: 8, background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 8 }} onSubmit={handleSubmit}>
       <label className="settings-label" htmlFor="new-room-id">ID (kebab-case)</label>
       <input id="new-room-id" name="id" className="assign-input" required pattern="[a-z0-9-]+" placeholder="my-room" />
       <label className="settings-label" htmlFor="new-room-name">Name</label>
@@ -339,7 +339,7 @@ function WebhookCreateForm({ events, onCreate }: {
   }
 
   return (
-    <form className="settings-section-body" style={{ marginBottom: 8, padding: 8, background: '#181d2a', border: '1px solid rgba(255,255,255,0.05)' }} onSubmit={handleSubmit}>
+    <form className="settings-section-body" style={{ marginBottom: 8, padding: 8, background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 8 }} onSubmit={handleSubmit}>
       <label className="settings-label" htmlFor="webhook-url">Webhook URL</label>
       <input id="webhook-url" name="url" type="url" className="assign-input" required placeholder="https://..." />
       <label className="settings-label" htmlFor="webhook-secret">Secret (optional)</label>

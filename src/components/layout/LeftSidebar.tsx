@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { PresenceState, Room } from '../../data'
 import type { OfficeAgent } from '../../office-provider'
 import { presenceLabels, presenceIcons } from '../../utils/presence'
+import { roomAccent } from '../map/room-theme'
 
 export function LeftSidebar({ agents, rooms, presenceColors, selectedAgentId, onAgentClick, onRoomClick, onAddAgent, onAddRoom, selectedRoomId }: {
   agents: OfficeAgent[]
@@ -32,10 +33,15 @@ export function LeftSidebar({ agents, rooms, presenceColors, selectedAgentId, on
   return (
     <nav className="left-sidebar" aria-label="Room navigation">
       <div className="left-sidebar-header">
+        <span className="panel-eyebrow">Workspace</span>
+        <div className="panel-title-row">
+          <h2 className="panel-title">Floor plan</h2>
+          <span className="panel-count">{agents.length}</span>
+        </div>
         <input
           type="search"
           className="sidebar-search"
-          placeholder="Search agents..."
+          placeholder="Search people or rooms…"
           value={search}
           onChange={e => setSearch(e.target.value)}
           aria-label="Search agents"
@@ -46,8 +52,10 @@ export function LeftSidebar({ agents, rooms, presenceColors, selectedAgentId, on
           <details key={room.id} className="room-tree-node" open={roomAgents.length > 0 || selectedRoomId === room.id}>
             <summary
               className={`room-tree-summary ${selectedRoomId === room.id ? 'active' : ''}`}
+              style={{ ['--room-accent' as string]: roomAccent(room.id) }}
               onClick={(e) => { e.preventDefault(); onRoomClick(room.id) }}
             >
+              <span className="room-tree-dot" aria-hidden="true" />
               <span className="room-tree-name">{room.name}</span>
               <span className="room-tree-count">{roomAgents.length}</span>
             </summary>
@@ -63,7 +71,7 @@ export function LeftSidebar({ agents, rooms, presenceColors, selectedAgentId, on
                     >
                       <span className="tree-agent-dot" style={{ background: color }}>{presenceIcons[agent.effectivePresence]}</span>
                       <span className="tree-agent-name">{agent.name}</span>
-                      <span className="tree-agent-focus">{agent.focus}</span>
+                      <span className="tree-agent-focus">{agent.focus || presenceLabels[agent.effectivePresence]}</span>
                     </button>
                   )
                 })}
@@ -71,6 +79,9 @@ export function LeftSidebar({ agents, rooms, presenceColors, selectedAgentId, on
             )}
           </details>
         ))}
+        {roomsWithAgents.every(group => group.agents.length === 0) && search && (
+          <p className="feed-empty">No one matches “{search}”</p>
+        )}
       </div>
       <div className="left-sidebar-actions">
         <button className="sidebar-action-btn" onClick={onAddAgent}>+ Agent</button>

@@ -244,6 +244,56 @@ export const characterSprites: Record<string, CharacterSpriteSet> = {
   }
 }
 
+export type CharacterDirection = 'north' | 'south' | 'east' | 'west'
+export type CharacterScenePhase = 'meet' | 'work' | 'discuss' | 'rest' | 'alert'
+
+/**
+ * Pick a sprite for the live floor. PixelLab characters have one image per
+ * facing, so the scene can make agents look like they walk and turn around.
+ */
+export function getSceneSprite(
+  character: CharacterSpriteSet,
+  phase: CharacterScenePhase,
+  direction: CharacterDirection,
+  moving = false,
+): string {
+  if (character.kind === 'custom' && !character.active && !character.meeting) {
+    return character.paused && phase === 'rest' ? character.paused : character.idle
+  }
+
+  if (phase === 'work') return character.active ?? character.idle
+  if (phase === 'rest') return character.paused ?? character.idle
+  if (phase === 'alert') return character.blocked ?? character.idle
+  if (character.id === 'project-manager') {
+    return phase === 'meet' || phase === 'discuss' ? character.meeting ?? character.idle : character.idle
+  }
+
+  if (moving) {
+    switch (direction) {
+      case 'north':
+        return character.blocked ?? character.idle
+      case 'east':
+        return character.active ?? character.idle
+      case 'west':
+        return character.meeting ?? character.idle
+      default:
+        return character.idle
+    }
+  }
+
+  switch (direction) {
+    case 'north':
+      return character.blocked ?? character.idle
+    case 'east':
+      return character.active ?? character.meeting ?? character.idle
+    case 'west':
+      return character.meeting ?? character.active ?? character.idle
+    case 'south':
+    default:
+      return character.idle
+  }
+}
+
 /** Get the correct sprite URL for a character based on their presence state */
 export function getCharacterSprite(character: CharacterSpriteSet, presence: PresenceState): string {
   switch (presence) {

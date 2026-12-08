@@ -346,25 +346,25 @@ export function OfficeProvider({ children }: { children: ReactNode }) {
       case 'task.created': {
         const agentId = String(d.agentId ?? '')
         const title = String(d.title ?? '')
-        if (agentId) setBubble(agentId, `On it! Working on: ${title}`, '#95d8ff', 5000)
+        if (agentId) setBubble(agentId, `On it! Working on: ${title}`, '#2563eb', 5000)
         break
       }
       case 'agent.output': {
         const agentId = String(d.agentId ?? '')
         const chunk = String(d.chunk ?? '').slice(0, 80)
-        if (agentId && chunk) setBubble(agentId, chunk, '#78f7b5', 6000)
+        if (agentId && chunk) setBubble(agentId, chunk, '#059669', 6000)
         break
       }
       case 'task.completed': {
         const agentId = String(d.agentId ?? '')
         const result = String(d.result ?? 'Done!').slice(0, 50)
-        if (agentId) setBubble(agentId, `Done! ${result}`, '#78f7b5', 5000)
+        if (agentId) setBubble(agentId, `Done! ${result}`, '#059669', 5000)
         break
       }
       case 'task.failed': {
         const agentId = String(d.agentId ?? '')
         const error = String(d.error ?? 'Unknown error').slice(0, 50)
-        if (agentId) setBubble(agentId, `Blocked: ${error}`, '#ff8b8b', 5000)
+        if (agentId) setBubble(agentId, `Blocked: ${error}`, '#dc2626', 5000)
         break
       }
       case 'message.sent': {
@@ -587,7 +587,7 @@ export function OfficeProvider({ children }: { children: ReactNode }) {
       text: `Assigned "${title}" to ${agent?.name ?? input.targetAgentId}`,
       agentId: input.targetAgentId,
     })
-    setBubble(input.targetAgentId, `On it! Working on: ${title}`, '#95d8ff', 5000)
+    setBubble(input.targetAgentId, `On it! Working on: ${title}`, '#2563eb', 5000)
 
     // POST to server - log failure to activity feed
     fetch('/api/office/assign', {
@@ -658,7 +658,7 @@ export function OfficeProvider({ children }: { children: ReactNode }) {
       )
       const agent = rawAgents.find(a => a.id === agentId)
       addActivity({ kind: 'system', text: `Task cancelled for ${agent?.name ?? agentId}`, agentId })
-      setBubble(agentId, 'Task cancelled', '#ff8b8b', 4000)
+      setBubble(agentId, 'Task cancelled', '#dc2626', 4000)
       return true
     } catch {
       addActivity({ kind: 'system', text: 'Failed to cancel task - network error' })

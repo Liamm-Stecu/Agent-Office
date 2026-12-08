@@ -7,9 +7,9 @@ export function DecisionCard({ decision, agents, onUpdate }: {
   onUpdate: (id: string, input: { status?: string }) => Promise<boolean>
 }) {
   const proposer = decision.proposedBy ? agents.find(a => a.id === decision.proposedBy) : null
-  const statusColors: Record<string, string> = { proposed: '#ffd479', accepted: '#78f7b5', rejected: '#ff8b8b' }
+  const statusColors: Record<string, string> = { proposed: '#b45309', accepted: '#067647', rejected: '#b42318' }
   return (
-    <div className="decision-card" style={{ borderLeftColor: statusColors[decision.status] || '#8792a8' }}>
+    <div className="decision-card" style={{ borderLeftColor: statusColors[decision.status] || '#98a2b3' }}>
       <div className="decision-head">
         <strong>{decision.title}</strong>
         <span className="decision-status" style={{ color: statusColors[decision.status] }}>{decision.status}</span>

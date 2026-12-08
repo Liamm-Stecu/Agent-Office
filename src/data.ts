@@ -62,12 +62,12 @@ export interface RoomUpdateInput {
 }
 
 export const defaultPresenceColors: Record<PresenceState, string> = {
-  off_hours: '#8792a8',
-  available: '#95d8ff',
-  active: '#78f7b5',
-  in_meeting: '#c39bff',
-  paused: '#ffd479',
-  blocked: '#ff8b8b'
+  off_hours: '#667085',
+  available: '#2563eb',
+  active: '#059669',
+  in_meeting: '#7c3aed',
+  paused: '#b45309',
+  blocked: '#dc2626'
 }
 
 export const defaultSettings: OfficeSettings = {

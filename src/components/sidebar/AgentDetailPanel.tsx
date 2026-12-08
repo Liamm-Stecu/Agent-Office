@@ -99,14 +99,14 @@ export function AgentDetailPanel({ agent, room, presenceColors, assignments, act
         <dd>
           {(() => {
             const rs = agentRuntimeStatuses.find(s => s.agentId === agent.id)
-            if (!rs) return <span style={{ color: '#888' }}>Offline</span>
+            if (!rs) return <span style={{ color: 'var(--text3)' }}>Offline</span>
             if (rs.busy) return (
               <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ color: '#4a9eff' }}>Working...</span>
+                <span style={{ color: '#2563eb' }}>Working...</span>
                 <button className="cancel-task-btn" onClick={() => onCancelTask(agent.id)}>Cancel</button>
               </span>
             )
-            return <span style={{ color: '#4ade80' }}>Connected</span>
+            return <span style={{ color: '#067647' }}>Connected</span>
           })()}
         </dd>
       </dl>
